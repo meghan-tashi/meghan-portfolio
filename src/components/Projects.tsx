@@ -28,27 +28,23 @@ interface Certification {
 const Projects: React.FC = () => {
   const projects = [
     {
-      title: "Exploitable Web Application",
+      title: "An Exploitable App",
       description:
-        "Developed as a final year diploma project, this application intentionally incorporates various security vulnerabilities, including SQL injection, sensitive data exposure, missing access control, CSRF, and open redirects. It serves as an educational tool for understanding web application security.",
-      technologies: ["Java", "SpringBoot", "MySQL"],
+        "Developed an intentionally vulnerable full-stack web application to demonstrate and test common web security flaws. The project includes Cross-Site Request Forgery, open redirects, sensitive data exposure, and missing access control vulnerabilities, and it was used for manual and tool-based assessment validation.",
+      technologies: ["Java", "Spring Boot", "MySQL", "Web Security"],
     },
     {
-      title: "Student Management System",
+      title: "Hacker Methodology Manager",
       description:
-        "Developed during my internship at GlobeMind Technologies using advanced Java technologies such as Java Swing, Servlets, and JDBC. Features include student registration, updates, progress tracking, and dedicated portals for students, administrators, and teachers.",
-      technologies: ["Java Swing", "Java Servlets", "JDBC"],
+        "Developed a centralized tool to organize and track offensive security methodologies and testing checklists. It supports tagging and categorization by methodology type, includes search functionality, a lightweight UI, and an offline-first design for portability. The project is currently being expanded with a local database backend, user-defined modules, and real-time synchronization for collaborative workflows.",
+      technologies: ["Security Tooling", "UI/UX", "Local Storage", "Planning"],
     },
   ];
 
   const certifications: Certification[] = [
     {
-      name: "THM Jr. Pentester",
-      issuer: "TryHackMe",
-    },
-    {
-      name: "CAPIE (Certified API Hacking Expert)",
-      issuer: "XSSRat",
+      name: "Certified Penetration Testing Professional (C|PENT)",
+      issuer: "EC-Council",
     },
   ];
 

@@ -16,36 +16,20 @@ const SkillCategory: React.FC<{ title: string; skills: string[] }> = ({ title, s
 const Skills: React.FC = () => {
   const skillCategories = [
     {
-      title: "Programming Languages",
-      skills: ["Java", "Python", "HTML5", "CSS3"]
+      title: "Cybersecurity",
+      skills: ["Web App Pentesting", "Network Pentesting", "API Security", "Android Security", "Vulnerability Assessment", "OWASP Top 10", "Reconnaissance", "Enumeration", "Exploitation", "Privilege Escalation"]
     },
     {
-      title: "Cybersecurity Tools & Utilities",
-      skills: [
-        "Burp Suite", "OWASP ZAP", "Caido", "Nmap", "Nikto", "SQLMap",
-        "ffuf", "httpx", "Subfinder", "Amass", "gf", "Dalfox", "XSS-Report", "Nuclei",
-        "Recon-ng", "Burp Collaborator"
-      ]
+      title: "Systems & Tools",
+      skills: ["Linux (Kali, Ubuntu)", "macOS", "Bash Scripting", "VirtualBox", "VMware", "Nessus", "MobSF", "Frida", "Objection", "ADB", "Apktool", "Burp Suite", "Caido", "Nmap", "SQLMap", "ffuf", "Nuclei"]
     },
     {
-      title: "Offensive Security Skills",
-      skills: [
-        "Bug Bounty Hunting", "Red Teaming", "Web App Pentesting", "Open Redirect",
-        "Authentication Bypass", "XSS", "SQL Injection", "LFI/RFI", "SSRF",
-        "OSINT", "Payload Crafting"
-      ]
-    },
-    {
-      title: "Productivity & Analysis Tools",
-      skills: ["Postman", "Visual Studio Code", "Markdown", "Notion", "Wireshark"]
-    },
-    {
-      title: "Operating Systems & Environments",
-      skills: ["Linux (Kali, Ubuntu)", "MacOS", "VirtualBox", "VMware"]
+      title: "Productivity & Workflow Tools",
+      skills: ["Postman", "Visual Studio Code", "Notion", "Git", "Bash", "Security Documentation"]
     },
     {
       title: "Soft Skills",
-      skills: ["Problem Solving", "Initiative", "Time Management", "Communication", "Mentorship", "Teamwork"]
+      skills: ["Problem Solving", "Initiative", "Time Management", "Communication", "Teamwork"]
     }
   ];
 

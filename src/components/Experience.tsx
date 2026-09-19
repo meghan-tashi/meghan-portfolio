@@ -40,38 +40,39 @@ const ExperienceItem: React.FC<ExperienceItemProps> = ({
 const Experience: React.FC = () => {
   const experiences: ExperienceItemProps[] = [
     {
-      position: "Cyber Security R&D Intern",
-      company: "Asian School of Cyber Laws",
-      location: "Mumbai, India",
-      period: "Nov 2021 – Nov 2021",
-      duration: "1 month",
+      position: "Security Researcher (Intern)",
+      company: "VRSECLabs",
+      location: "Remote",
+      period: "Oct 2025 — Dec 2025",
+      duration: "3 months",
       responsibilities: [
-        "Drafted survey questions for a \"Cyber Crime against Teenagers\" study.",
-        "Researched serious cyber‑crime case studies and their legal implications.",
-        "Documented best‑practice precautions to mitigate cyber threats affecting teens.",
+        "Conducting comprehensive web application penetration tests on VRSECLabs’ private targets to identify vulnerabilities and assess exploitability.",
+        "Designing and executing custom recon, enumeration, and exploitation workflows using advanced tools and scripting to enhance coverage.",
+        "Documenting findings with clear technical reports and collaborating with the development team to support vulnerability triage and secure coding initiatives.",
       ],
     },
     {
-      position: "Software Development Intern",
-      company: "GlobeMind Technologies",
-      location: "Pune, India",
-      period: "Jul 2022 – Aug 2022",
-      duration: "2 months",
+      position: "Junior Cyber Security Analyst",
+      company: "ShieldByte Infosec Pvt. Ltd.",
+      location: "Mumbai, India",
+      period: "Dec 2025 — Present",
+      duration: "Current",
       responsibilities: [
-        "Developed and maintained core features in client software applications.",
-        "Performed peer code reviews and suggested refactors to improve quality and maintainability.",
-        "Authored and executed unit tests; performed end‑to‑end system testing to ensure stability.",
-        "Troubleshot and resolved production defects, reducing bug backlog by 30%.",
+        "Conducted end-to-end Vulnerability Assessment and Penetration Testing (VAPT) across web applications, APIs, Android applications, and network infrastructure for multiple clients.",
+        "Exploited vulnerabilities to develop proof-of-concept (PoC) demonstrations showcasing real-world business impact and risk exposure.",
+        "Directly engaged with clients throughout engagements — scoping assessments, clarifying requirements, and presenting findings and remediation guidance.",
+        "Authored detailed technical reports covering reproduction steps, payloads, impact analysis, and mitigation recommendations for each engagement.",
+        "Performed re-testing and validation to confirm effective remediation and secure closure of identified vulnerabilities.",
       ],
     },
   ];
 
   const technicalPapers = [
     {
-      title: "An Exploitable App – Demonstrating Common Web Vulnerabilities",
-      publication: "International Research Journal of Modernization in Engineering Technology and Science (IRJMETS)",
+      title: "An Exploitable App",
+      publication: "International Research Journal of Modernization in Engineering, Technology and Science (IRJMETS) — Peer-reviewed, Open Access, Fully Refereed Journal. Impact Factor: 7.868, ISSN: 2582-5208.",
       summary:
-        "Co‑authored a research paper showcasing a deliberately vulnerable web application that illustrates SQL Injection, Sensitive Data Exposure, Missing Access Control, CSRF, and Open Redirect flaws, along with mitigation strategies.",
+        "Published in IRJMETS, Vol. 5, Issue 2, Feb 2023. The paper presents an intentionally vulnerable full-stack web application demonstrating common flaws such as CSRF, open redirects, sensitive data exposure, and missing access control, along with exploitation and mitigation analysis.",
     },
   ];
 

@@ -77,8 +77,8 @@ const Index = () => {
           <div className="mb-4 md:mb-0">
             <h1 className="text-3xl md:text-4xl font-bold text-terminal-green mb-2 tracking-wider">MEGHAN TASHI</h1>
             <p className="text-terminal-text/80">
-              <span className="text-terminal-yellow">Cyber Security Enthusiast</span> |{' '}
-              <span className="text-terminal-purple">Red Teamer</span>
+              <span className="text-terminal-yellow">Cyber Security Analyst</span> |{' '}
+              <span className="text-terminal-purple">Security Researcher</span>
             </p>
           </div>
           <div className="flex gap-4">
@@ -141,7 +141,7 @@ const Index = () => {
             output={
               <p className="text-terminal-text animate-fade-in">
                 Welcome to my online portfolio! I am{' '}
-                <span className="text-terminal-green font-semibold">Meghan Tashi</span>, a Cyber‑Security Enthusiast and passionate Red Teamer, exploring and securing the digital world!
+                <span className="text-terminal-green font-semibold">Meghan Tashi</span>, a Cyber Security Analyst focused on web security, API security, Android security, and offensive testing.
               </p>
             }
             onComplete={() => handleCommandComplete('welcome')}

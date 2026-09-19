@@ -47,13 +47,13 @@ const Contact: React.FC = () => {
         <ContactItem
           icon={<Phone className="h-5 w-5" />}
           label="Mobile No"
-          value="+919370017887"
+          value="+91 93700 17887"
           href="tel:+919370017887"
         />
         <ContactItem
           icon={<MapPin className="h-5 w-5" />}
           label="Location"
-          value="Mumbai, Maharashtra"
+          value="Mumbai, India"
         />
         <ContactItem
           icon={<Github className="h-5 w-5" />}
@@ -66,6 +66,18 @@ const Contact: React.FC = () => {
           label="LinkedIn"
           value="linkedin.com/in/meghan-tashi"
           href="https://www.linkedin.com/in/meghan-tashi"
+        />
+        <ContactItem
+          icon={<span className="text-xs font-bold">HTB</span>}
+          label="HackTheBox"
+          value="meghan-tashi"
+          href="https://www.hackthebox.com/"
+        />
+        <ContactItem
+          icon={<span className="text-xs font-bold">THM</span>}
+          label="TryHackMe"
+          value="meghan-tashi"
+          href="https://tryhackme.com/"
         />
       </div>
     </div>

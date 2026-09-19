@@ -19,21 +19,21 @@ const EducationItem: React.FC<EducationItemProps> = ({ degree, institution, peri
 const Education: React.FC = () => {
   const educationItems = [
     {
-      degree: "🎓 Bachelor of Engineering in Computer Engineering (B.E.)",
-      institution: "Vasantdada Patil Prathisthan's College of Engineering (VPPCOE)",
-      period: "Expected 2026 | CGPA: 7.5"
+      degree: "Bachelor of Engineering, Computer Engineering",
+      institution: "VPPCOE",
+      period: "2023 — 2026 | GPA: 7.5/10"
     },
     {
-      degree: "🎓 Diploma in Computer Engineering",
-      institution: "AISSMS Polytechnic",
-      period: "2020 – 2023 | Percentage: 83%"
+      degree: "Diploma, Computer Engineering",
+      institution: "AISSMS Polytechnic, Pune",
+      period: "2020 — 2023 | GPA: 8.7/10"
     }
   ];
 
   return (
     <div className="space-y-4">
-      <h2 className="text-xl text-terminal-yellow font-bold">{"// Formation Académique"}</h2>
-      
+      <h2 className="text-xl text-terminal-yellow font-bold">{"// Education"}</h2>
+
       <div>
         {educationItems.map((item, i) => (
           <EducationItem key={i} {...item} />
