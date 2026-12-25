@@ -4,12 +4,12 @@ export type SectionId = (typeof sections)[number];
 export const email = 'meghantashi.h4cks@gmail.com';
 
 export const about = {
-  role: 'Cyber Security Analyst and Security Researcher',
+  role: 'Security Researcher',
   intro: 'I focus on web security, API security, Android security, and offensive testing.',
   profile:
     'Cyber Security Analyst with hands-on experience in vulnerability assessment, penetration testing, and security research across web applications, APIs, Android applications, and network environments. I focus on recon, enumeration, exploitation, and technical reporting while collaborating with development teams to drive effective remediation and secure product outcomes.',
   location: 'Mumbai, Maharashtra',
-  languages: ['English (fluent)', 'Hindi (native)', 'Marathi (fluent)'],
+  languages: ['English (fluent)', 'Hindi (native)', 'Marathi (native)'],
   interests: [
     'Web application pentesting',
     'Network pentesting and reconnaissance',
@@ -57,7 +57,16 @@ export const paper = {
     'The paper presents an intentionally vulnerable full-stack web application demonstrating common flaws such as CSRF, open redirects, sensitive data exposure, and missing access control, along with exploitation and mitigation analysis.',
 };
 
-export const projects = [
+interface Project {
+  title: string;
+  href?: string;
+  description: string;
+  listLabel: string;
+  list: string[];
+  technologies: string[];
+}
+
+export const projects: Project[] = [
   {
     title: 'An Exploitable App',
     description:
@@ -67,12 +76,20 @@ export const projects = [
     technologies: ['Java', 'Spring Boot', 'MySQL', 'Web Security'],
   },
   {
-    title: 'Hacker Methodology Manager',
+    title: 'offsec-vault',
+    href: 'https://0x3xp10i73r.github.io/offsec-vault/',
     description:
-      'Developed a centralized tool to organize and track offensive security methodologies and testing checklists. It is being expanded with a local database backend, user-defined modules, and real-time synchronization for collaborative workflows.',
-    listLabel: 'Features',
-    list: ['Tags and categories by methodology', 'Search', 'Lightweight UI', 'Offline-first design'],
-    technologies: ['Security Tooling', 'UI/UX', 'Local Storage', 'Planning'],
+      'Built and maintain a public offensive security knowledge base: testing notes, lab writeups, and checklists, written to be reused during a lab, a review, or an authorized assessment.',
+    listLabel: 'What’s inside',
+    list: [
+      '25 machine writeups from Hack The Box, TryHackMe, and Proving Grounds',
+      'Web pentesting notes by bug class, with PortSwigger labs',
+      'Android testing, from first APK to Frida',
+      'Recon, privilege escalation, and bug bounty notes',
+      'Interactive checklists that remember your progress',
+      'Commands that fill in your target’s details',
+    ],
+    technologies: ['MkDocs Material', 'Python', 'JavaScript', 'GitHub Actions'],
   },
 ];
 
@@ -107,7 +124,6 @@ export const education = [
 
 export const contacts = [
   { label: 'Email', value: email, href: `mailto:${email}` },
-  { label: 'Phone', value: '+91 93700 17887', href: 'tel:+919370017887' },
   { label: 'LinkedIn', value: 'linkedin.com/in/meghan-tashi', href: 'https://www.linkedin.com/in/meghan-tashi' },
   { label: 'GitHub', value: 'github.com/meghan-tashi', href: 'https://github.com/meghan-tashi' },
   { label: 'HackTheBox', value: 'meghan-tashi', href: 'https://www.hackthebox.com/' },

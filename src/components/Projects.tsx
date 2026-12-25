@@ -10,21 +10,29 @@ const Projects: React.FC = () => (
           key={project.title}
           className="flex flex-col border-line p-6 [&:not(:first-child)]:border-t md:p-9 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:border-t-0"
         >
-          <h3 className="text-lg font-bold md:text-xl">{project.title}</h3>
+          <h3 className="text-lg font-bold md:text-xl">
+            {project.href ? (
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className="link">
+                {project.title}
+              </a>
+            ) : (
+              project.title
+            )}
+          </h3>
           <p className="mb-7 mt-4 text-dim">{project.description}</p>
-          <div className="mt-auto">
+          <div className="flex flex-1 flex-col">
             <h4>{project.listLabel}</h4>
             <ul className="mb-7">
               {project.list.map((item) => (
-                <li key={item}>
-                  <span aria-hidden="true" className="text-phosphor">
-                    [+]{' '}
+                <li key={item} className="flex gap-2.5">
+                  <span aria-hidden="true" className="shrink-0 text-phosphor">
+                    [+]
                   </span>
-                  {item}
+                  <span>{item}</span>
                 </li>
               ))}
             </ul>
-            <p className="text-amber">{project.technologies.join(', ')}</p>
+            <p className="mt-auto text-amber">{project.technologies.join(', ')}</p>
           </div>
         </article>
       ))}
