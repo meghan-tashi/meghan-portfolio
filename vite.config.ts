@@ -4,9 +4,7 @@ import path from "path";
 import { componentTagger } from "lovable-tagger";
 
 // https://vitejs.dev/config/
-export default defineConfig(({ mode, command, isPreview }) => ({
-  // GitHub Pages serves the site from /meghan-portfolio/, not the domain root.
-  base: command === "build" || isPreview ? "/meghan-portfolio/" : "/",
+export default defineConfig(({ mode }) => ({
 
   server: {
     host: "::",
