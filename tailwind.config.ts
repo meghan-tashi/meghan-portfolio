@@ -25,20 +25,13 @@ export default {
 				ring: 'hsl(var(--ring))',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
-				terminal: {
-					bg: '#0D1117',
-					header: '#161B22',
-					text: '#A9FEF7',
-					green: '#3CFF55',
-					yellow: '#FFFF63',
-					purple: '#C467EF',
-					blue: '#5EA3FB',
-					prompt: '#3CFF55',
-					command: '#FFFFFF',
-					output: '#CCCCCC',
-					error: '#FF5E5E',
-					border: '#30363D',
-				},
+				void: '#050706',
+				pane: '#0A100C',
+				line: '#213529',
+				fg: '#D3E4D7',
+				dim: '#8AA893',
+				phosphor: '#45F07A',
+				amber: '#FFC857',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
 					foreground: 'hsl(var(--primary-foreground))'
@@ -100,39 +93,23 @@ export default {
 						height: '0'
 					}
 				},
-				'cursor-blink': {
-					'0%, 100%': { opacity: '1' },
-					'50%': { opacity: '0' },
+				'print': {
+					from: { fill: '#1B4A2A' },
 				},
-				'typing': {
-					'0%': { width: '0' },
-					'100%': { width: '100%' },
+				'blink': {
+					'0%, 55%': { opacity: '1' },
+					'56%, 100%': { opacity: '0' },
 				},
-                'matrix-fall': {
-                    '0%': { transform: 'translateY(-100%)' },
-                    '100%': { transform: 'translateY(100%)' }
-                },
-                'flicker': {
-                    '0%, 100%': { opacity: '1' },
-                    '50%': { opacity: '0.8' },
-                }
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
-				'cursor-blink': 'cursor-blink 1.5s infinite',
-				'typing': 'typing 2s steps(30, end)',
-                'matrix-fall': 'matrix-fall 5s linear infinite',
-                'flicker': 'flicker 2s ease-in-out infinite',
+				'print': 'print 0.3s ease-out backwards',
+				'blink': 'blink 1.1s linear infinite',
 			},
 			fontFamily: {
-				'mono': ['JetBrains Mono', 'Fira Code', 'Consolas', 'monospace'],
+				mono: ['"JetBrains Mono"', 'ui-monospace', 'Menlo', 'Consolas', 'monospace'],
 			},
-            boxShadow: {
-                'terminal': '0 0 15px rgba(60, 255, 85, 0.15), inset 0 0 10px rgba(0, 0, 0, 0.2)',
-                'glow': '0 0 10px rgba(60, 255, 85, 0.3)',
-                'glow-lg': '0 0 20px rgba(60, 255, 85, 0.4)',
-            }
 		}
 	},
 	plugins: [require("tailwindcss-animate")],

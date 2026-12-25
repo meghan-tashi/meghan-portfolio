@@ -1,46 +1,30 @@
 import React from 'react';
+import Section from './Section';
+import { education } from '@/content';
 
-interface EducationItemProps {
-  degree: string;
-  institution: string;
-  period: string;
-}
-
-const EducationItem: React.FC<EducationItemProps> = ({ degree, institution, period }) => (
-  <div className="mb-4 p-3 bg-terminal-bg/30 border border-terminal-border rounded-md">
-    <h3 className="text-terminal-green font-bold">{degree}</h3>
-    <div className="flex flex-wrap justify-between">
-      <span className="text-terminal-text">{institution}</span>
-      <span className="text-terminal-blue text-sm">{period}</span>
-    </div>
-  </div>
+const Education: React.FC = () => (
+  <Section id="education" title="Education" command="column -t education.tsv">
+    <ul className="space-y-10">
+      {education.map((item) => (
+        <li key={item.degree} className="grid gap-x-10 gap-y-3 md:grid-cols-[minmax(0,1fr)_18rem]">
+          <div>
+            <h3 className="text-lg font-bold md:text-xl">{item.degree}</h3>
+            <p>{item.school}</p>
+            <p className="text-amber">{item.period}</p>
+          </div>
+          <div className="md:pt-0.5">
+            <p>GPA {item.gpa} out of 10</p>
+            <div aria-hidden="true" className="mt-2 h-3 bg-line">
+              <div
+                className="h-full bg-[repeating-linear-gradient(90deg,theme(colors.phosphor)_0_6px,transparent_6px_8px)]"
+                style={{ width: `${item.gpa * 10}%` }}
+              />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </Section>
 );
-
-const Education: React.FC = () => {
-  const educationItems = [
-    {
-      degree: "Bachelor of Engineering, Computer Engineering",
-      institution: "VPPCOE",
-      period: "2023 — 2026 | GPA: 7.5/10"
-    },
-    {
-      degree: "Diploma, Computer Engineering",
-      institution: "AISSMS Polytechnic, Pune",
-      period: "2020 — 2023 | GPA: 8.7/10"
-    }
-  ];
-
-  return (
-    <div className="space-y-4">
-      <h2 className="text-xl text-terminal-yellow font-bold">{"// Education"}</h2>
-
-      <div>
-        {educationItems.map((item, i) => (
-          <EducationItem key={i} {...item} />
-        ))}
-      </div>
-    </div>
-  );
-};
 
 export default Education;

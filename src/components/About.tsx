@@ -1,31 +1,31 @@
 import React from 'react';
+import Section from './Section';
+import { about } from '@/content';
 
-const About: React.FC = () => {
-  return (
-    <div className="space-y-4">
-      <h2 className="text-xl text-terminal-yellow font-bold">{"// Professional Profile"}</h2>
-      <p className="text-terminal-output leading-relaxed">
-        Cyber Security Analyst with hands-on experience in vulnerability assessment, penetration testing, and security research across web applications, APIs, Android applications, and network environments. I focus on recon, enumeration, exploitation, and technical reporting while collaborating with development teams to drive effective remediation and secure product outcomes.
-      </p>
+const facts: [string, string[]][] = [
+  ['Location', [about.location]],
+  ['Languages', about.languages],
+  ['Interests', about.interests],
+];
 
-      <h2 className="text-xl text-terminal-yellow font-bold">{"// Languages"}</h2>
-      <ul className="list-disc pl-6 text-terminal-output">
-        <li className="mb-1">English: Fluent</li>
-        <li className="mb-1">Hindi: Native</li>
-        <li className="mb-1">Marathi: Fluent</li>
-      </ul>
-
-      <h2 className="text-xl text-terminal-yellow font-bold">{"// Interests"}</h2>
-      <ul className="list-disc pl-6 text-terminal-output">
-        <li className="mb-1">Web application pentesting</li>
-        <li className="mb-1">Network pentesting and reconnaissance</li>
-        <li className="mb-1">API security and Android security</li>
-        <li className="mb-1">Vulnerability assessment and exploitation</li>
-        <li className="mb-1">Privilege escalation and security research</li>
-        <li className="mb-1">Security tooling, automation, and reporting</li>
-      </ul>
+const About: React.FC = () => (
+  <Section id="about" title="About" command="cat about.txt">
+    <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
+      <p className="max-w-[62ch] text-base leading-8 md:text-lg md:leading-9">{about.profile}</p>
+      <dl className="space-y-6">
+        {facts.map(([label, values]) => (
+          <div key={label} className="grid gap-x-6 sm:grid-cols-[7rem_minmax(0,1fr)]">
+            <dt className="text-amber">{label}</dt>
+            <dd>
+              {values.map((value) => (
+                <p key={value}>{value}</p>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
-  );
-};
+  </Section>
+);
 
 export default About;

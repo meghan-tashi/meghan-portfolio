@@ -1,16 +1,10 @@
-
 import React from 'react';
 
-const Footer: React.FC = () => {
-  return (
-    <footer className="border-t border-terminal-border py-6 mt-10 text-center text-xs text-terminal-text/70 bg-gradient-to-r from-transparent via-terminal-border/10 to-transparent">
-      <div className="max-w-md mx-auto">
-        <p className="mb-2 text-terminal-green/80">© {new Date().getFullYear()} Meghan Tashi. All copyrights reserved.</p>
-        <p className="text-terminal-text/50">The site is built with React, TypeScript, and Tailwind CSS.</p>
-        <div className="w-16 h-1 bg-gradient-to-r from-terminal-green/0 via-terminal-green/50 to-terminal-green/0 mx-auto mt-3"></div>
-      </div>
-    </footer>
-  );
-};
+const Footer: React.FC = () => (
+  <footer className="flex flex-wrap justify-between gap-x-8 border-t border-line py-8 text-sm text-dim">
+    <p>© {new Date().getFullYear()} Meghan Tashi. All rights reserved.</p>
+    <p>Built with React, TypeScript, and Tailwind CSS.</p>
+  </footer>
+);
 
 export default Footer;

@@ -1,104 +1,45 @@
 import React from 'react';
+import Section from './Section';
+import { experience, paper } from '@/content';
 
-interface ExperienceItemProps {
-  position: string;
-  company: string;
-  location: string;
-  period: string;
-  duration: string;
-  responsibilities: string[];
-}
-
-const ExperienceItem: React.FC<ExperienceItemProps> = ({
-  position,
-  company,
-  location,
-  period,
-  duration,
-  responsibilities,
-}) => (
-  <div className="mb-6 bg-terminal-bg/30 p-4 border border-terminal-border rounded-md">
-    <h3 className="text-terminal-green font-bold">{position}</h3>
-    <div className="flex flex-wrap justify-between mb-2">
-      <span className="text-terminal-text">{company} – {location}</span>
-      <span className="text-terminal-blue">
-        <span className="text-sm">{period}</span> <span className="text-xs">({duration})</span>
-      </span>
-    </div>
-    <ul className="list-disc pl-5 text-terminal-output">
-      {responsibilities.map((item, i) => (
-        <li key={i} className="mb-1">{item}</li>
+const Experience: React.FC = () => (
+  <Section id="experience" title="Experience" command="git log --graph work/">
+    <ol>
+      {experience.map((job) => (
+        <li key={job.company} className="relative border-l border-phosphor/40 pb-14 pl-7 last:pb-0 md:pl-10">
+          <span
+            aria-hidden="true"
+            className={`absolute -left-[7px] top-2 h-[13px] w-[13px] border-2 border-phosphor ${
+              job.current ? 'bg-phosphor' : 'bg-void'
+            }`}
+          />
+          <h3 className="text-lg font-bold md:text-xl">
+            {job.position}
+            {job.current && <span className="ml-3 whitespace-nowrap text-sm font-medium text-phosphor">(HEAD)</span>}
+          </h3>
+          <p>
+            {job.company}, {job.location}
+          </p>
+          <p className="text-amber">{job.period}</p>
+          <ul className="mt-5 max-w-[78ch] space-y-3 text-dim">
+            {job.responsibilities.map((item) => (
+              <li key={item} className="relative pl-6 before:absolute before:left-0 before:text-phosphor before:content-['+']">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </li>
       ))}
-    </ul>
-  </div>
+    </ol>
+
+    <h3 className="mb-5 mt-20 text-2xl font-extrabold tracking-tight text-phosphor">Publication</h3>
+    <article className="max-w-[78ch]">
+      <h4 className="text-lg font-bold md:text-xl">{paper.title}</h4>
+      <p>{paper.journal}</p>
+      <p className="text-amber">{paper.details}</p>
+      <p className="mt-5 text-dim">{paper.summary}</p>
+    </article>
+  </Section>
 );
-
-// ----------------------------
-// Main Component
-// ----------------------------
-
-const Experience: React.FC = () => {
-  const experiences: ExperienceItemProps[] = [
-    {
-      position: "Security Researcher (Intern)",
-      company: "VRSECLabs",
-      location: "Remote",
-      period: "Oct 2025 — Dec 2025",
-      duration: "3 months",
-      responsibilities: [
-        "Conducting comprehensive web application penetration tests on VRSECLabs’ private targets to identify vulnerabilities and assess exploitability.",
-        "Designing and executing custom recon, enumeration, and exploitation workflows using advanced tools and scripting to enhance coverage.",
-        "Documenting findings with clear technical reports and collaborating with the development team to support vulnerability triage and secure coding initiatives.",
-      ],
-    },
-    {
-      position: "Junior Cyber Security Analyst",
-      company: "ShieldByte Infosec Pvt. Ltd.",
-      location: "Mumbai, India",
-      period: "Dec 2025 — Present",
-      duration: "Current",
-      responsibilities: [
-        "Conducted end-to-end Vulnerability Assessment and Penetration Testing (VAPT) across web applications, APIs, Android applications, and network infrastructure for multiple clients.",
-        "Exploited vulnerabilities to develop proof-of-concept (PoC) demonstrations showcasing real-world business impact and risk exposure.",
-        "Directly engaged with clients throughout engagements — scoping assessments, clarifying requirements, and presenting findings and remediation guidance.",
-        "Authored detailed technical reports covering reproduction steps, payloads, impact analysis, and mitigation recommendations for each engagement.",
-        "Performed re-testing and validation to confirm effective remediation and secure closure of identified vulnerabilities.",
-      ],
-    },
-  ];
-
-  const technicalPapers = [
-    {
-      title: "An Exploitable App",
-      publication: "International Research Journal of Modernization in Engineering, Technology and Science (IRJMETS) — Peer-reviewed, Open Access, Fully Refereed Journal. Impact Factor: 7.868, ISSN: 2582-5208.",
-      summary:
-        "Published in IRJMETS, Vol. 5, Issue 2, Feb 2023. The paper presents an intentionally vulnerable full-stack web application demonstrating common flaws such as CSRF, open redirects, sensitive data exposure, and missing access control, along with exploitation and mitigation analysis.",
-    },
-  ];
-
-  return (
-    <div className="space-y-6">
-      {/* Professional Experience */}
-      <div>
-        <h2 className="text-xl text-terminal-yellow font-bold mb-4">// Professional Experience</h2>
-        {experiences.map((exp, i) => (
-          <ExperienceItem key={i} {...exp} />
-        ))}
-      </div>
-
-      {/* Technical Publications */}
-      <div>
-        <h2 className="text-xl text-terminal-yellow font-bold mb-4">// Technical Publications</h2>
-        {technicalPapers.map((paper, i) => (
-          <div key={i} className="mb-6 bg-terminal-bg/30 p-4 border border-terminal-border rounded-md">
-            <h3 className="text-terminal-green font-bold">{paper.title}</h3>
-            <p className="text-terminal-text mb-2 italic">{paper.publication}</p>
-            <p className="text-terminal-output leading-relaxed">{paper.summary}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-};
 
 export default Experience;
